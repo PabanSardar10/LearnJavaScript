@@ -1,0 +1,208 @@
+JavaScript Number Data Type - Complete Guide (With Explanations)
+
+-------------------------------------------------------------
+1. Basics of Number Data Type
+-------------------------------------------------------------
+- Numbers in JavaScript can be integers (whole numbers) or floating point (decimals).
+- The 'typeof' operator always returns "number" for numbers.
+
+Example:
+let a = 10;   // integer
+let b = 10.5; // float
+console.log(typeof a); // "number"
+console.log(typeof b); // "number"
+
+Explanation:
+- Even decimals are considered numbers in JavaScript.
+- JavaScript has no separate float type.
+
+Practice:
+1. Declare 2 numbers and print their types.
+2. Declare a decimal number and check if it is an integer using Number.isInteger().
+
+-------------------------------------------------------------
+2. Arithmetic Operations
+-------------------------------------------------------------
+- JavaScript supports +, -, *, /, % operators.
+
+Example:
+let x = 10, y = 3;
+console.log(x + y); // 13  -> addition
+console.log(x - y); // 7   -> subtraction
+console.log(x * y); // 30  -> multiplication
+console.log(x / y); // 3.3333333333333335 -> division
+console.log(x % y); // 1   -> remainder
+
+Explanation:
+- % operator gives the remainder of division.
+- Division of integers can result in floating point.
+
+Practice:
+1. Perform all arithmetic operations with different numbers.
+2. Predict the output of `"5" + 2` and `"5" - 2`.  
+
+Note: + with string concatenates, - converts string to number.
+
+-------------------------------------------------------------
+3. Number Methods
+-------------------------------------------------------------
+- JavaScript provides Math object and Number methods for number manipulation.
+
+Example:
+let num = 5.67;
+console.log(Math.round(num)); // 6 -> round to nearest integer
+console.log(Math.floor(num)); // 5 -> round down
+console.log(Math.ceil(num));  // 6 -> round up
+console.log(Number.isInteger(num)); // false -> checks if integer
+
+let str = "123.45";
+console.log(Number(str));      // 123.45 -> converts string to number
+console.log(parseInt(str));    // 123    -> converts to integer
+console.log(parseFloat(str));  // 123.45 -> converts to float
+
+Explanation:
+- parseInt() ignores decimals.
+- Number() converts string fully, keeping decimals.
+
+Practice:
+1. Round 5.67 using round, floor, and ceil.
+2. Convert `"123.45"` to number using 3 methods.
+3. Check if 12.0 and 12.5 are integers.
+
+-------------------------------------------------------------
+4. Type Conversion & Coercion
+-------------------------------------------------------------
+- JavaScript automatically converts types in expressions (type coercion).
+
+Example:
+console.log("10" + 5); // "105"  -> string concatenation
+console.log("10" - 5); // 5      -> string converted to number
+console.log("10" * 2); // 20
+console.log("10" / 2); // 5
+
+Explanation:
+- + with string → concatenation
+- -, *, / → convert string to number automatically
+
+Practice:
+1. Predict output of `"10" + 5`, `"10" - 5`, `"10" * 2`, `"10" / 2`.
+
+-------------------------------------------------------------
+5. Special Number Values
+-------------------------------------------------------------
+- NaN -> Not a Number
+- Infinity / -Infinity -> result of dividing by zero
+
+Example:
+console.log(Number("abc")); // NaN
+console.log(10 / 0);        // Infinity
+console.log(-10 / 0);       // -Infinity
+
+Explanation:
+- NaN appears when a number operation fails.
+- Infinity represents a value too large to represent.
+
+Practice:
+1. Divide a number by 0 and print output.
+2. Convert `"abc"` to number and check isNaN().
+
+-------------------------------------------------------------
+6. Maximum & Minimum Numbers
+-------------------------------------------------------------
+- JavaScript defines constants for extreme numbers.
+
+Example:
+console.log(Number.MAX_VALUE);        // 1.7976931348623157e+308
+console.log(Number.MIN_VALUE);        // 5e-324
+console.log(Number.MAX_SAFE_INTEGER); // 9007199254740991
+console.log(Number.MIN_SAFE_INTEGER); // -9007199254740991
+
+Explanation:
+- MAX_SAFE_INTEGER: Largest integer that can be accurately represented.
+- MIN_VALUE: Smallest positive number (closest to zero).
+
+Practice:
+1. Print MAX_VALUE, MIN_VALUE, MAX_SAFE_INTEGER, MIN_SAFE_INTEGER.
+
+-------------------------------------------------------------
+7. Exponential & Precision
+-------------------------------------------------------------
+- Numbers can be written in exponential form.
+- Floating point arithmetic may introduce small errors.
+
+Example:
+let n1 = 1e6;    // 1000000
+let n2 = 2.5e-3; // 0.0025
+console.log(0.1 + 0.2); // 0.30000000000000004
+
+Explanation:
+- 1e6 means 1 * 10^6
+- Floating point precision is limited in JavaScript.
+
+Practice:
+1. Store 1e4 in a variable and print it.
+2. Add 0.1 + 0.2 and explain the output.
+
+-------------------------------------------------------------
+8. Increment & Decrement
+-------------------------------------------------------------
+- ++ increases value by 1, -- decreases by 1
+
+Example:
+let a = 5;
+console.log(a++); // 5 (post-increment)
+console.log(++a); // 7 (pre-increment)
+console.log(--a); // 6
+console.log(a--); // 6
+
+Explanation:
+- Pre-increment (++) changes value before using it.
+- Post-increment (++) changes value after using it.
+
+Practice:
+1. Predict output of pre and post increment/decrement.
+
+-------------------------------------------------------------
+9. Number Comparison
+-------------------------------------------------------------
+- Numbers can be compared using >, <, >=, <=, ==, ===
+
+Example:
+console.log(10 > 5);  // true
+console.log(10 < 5);  // false
+console.log(10 == "10"); // true
+console.log(10 === "10"); // false
+
+Explanation:
+- == checks value only, === checks value + type.
+
+Practice:
+1. Compare 10 and "10" using == and ===.
+2. Check if a number is positive, negative, or zero.
+
+-------------------------------------------------------------
+10. Extra Useful Methods
+-------------------------------------------------------------
+- toFixed(n) -> rounds number to n decimal places (returns string)
+- toPrecision(n) -> rounds number to n significant digits (returns string)
+
+Example:
+let num = 12.3456;
+console.log(num.toFixed(2));     // "12.35"
+console.log(num.toPrecision(3)); // "12.3"
+
+Practice:
+1. Round 12.3456 to 2 decimal places.
+2. Round 0.012345 to 3 significant digits.
+
+-------------------------------------------------------------
+Practice Exercises (Summary)
+-------------------------------------------------------------
+1. Basic Arithmetic
+2. Rounding
+3. Type Conversion
+4. Type Coercion
+5. Special Values
+6. Max/Min Values
+7. Increment & Decrement
+8. Precision
